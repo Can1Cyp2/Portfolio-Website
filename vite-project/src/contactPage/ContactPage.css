@@ -45,14 +45,14 @@
 /* Left alignment with right-leaning text */
 .contact-info-item.left {
   align-self: flex-start;
-  transform: translateX(-60px);
+  transform: translateX(-40px); /* stays inside the page padding */
   text-align: right;
 }
 
 /* Right alignment */
 .contact-info-item.right {
   align-self: flex-end;
-  transform: translateX(60px);
+  transform: translateX(40px); /* stays inside the page padding */
 }
 
 .contact-info-item h3 {
@@ -152,7 +152,7 @@
 }
 
 button[type="submit"] {
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  background: #3b82f6;
   color: #ffffff;
   border: none;
   padding: 1rem 3rem;
@@ -167,19 +167,29 @@ button[type="submit"] {
 }
 
 button[type="submit"]:hover {
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  background: #2563eb;
 }
 
 /* Media Queries for Responsive Design */
 
 /* For screens smaller than 1024px */
 @media (max-width: 1024px) {
-  .contact-info-item {
+  .contact-info-item,
+  .contact-info-item.left,
+  .contact-info-item.right {
     width: 100%; /* Make contact info items full width */
+    align-self: stretch;
     text-align: center; /* Center text for smaller screens */
-    transform: translateX(0); /* Remove the horizontal shift */
+    transform: none; /* Remove the horizontal shift (it pushed cards off-screen) */
+  }
+
+  .contact-info-item:hover {
+    transform: none;
+  }
+
+  .contact-info-item a,
+  .contact-info-item p {
+    overflow-wrap: anywhere; /* long emails never force sideways scrolling */
   }
 
   .contact-info {

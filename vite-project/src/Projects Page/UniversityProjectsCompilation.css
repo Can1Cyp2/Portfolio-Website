@@ -3,7 +3,7 @@
   justify-content: space-between; /* Ensure space between the image and text */
   align-items: center; /* Vertically center-align the image and text */
   padding: 0 5rem;
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
   background-color: #1a1a1a;
   color: #ffffff;
@@ -80,7 +80,8 @@
     padding: 2rem;
     height: auto; /* Remove fixed height to allow content to expand */
     padding-bottom: 4rem; /* Add extra padding at the bottom to avoid cutting off text */
-  }
+  min-height: 0;
+}
 
   .university-projects-content {
     text-align: center;

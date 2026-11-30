@@ -10,26 +10,35 @@ const MineSweeper: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const sectionHeight = window.innerHeight;
+      const section = backgroundRef.current?.parentElement;
+      if (!section) return;
+
+      // How far this section has scrolled into view (0 when its top edge is at
+      // the bottom of the screen). Using the section's own position instead of
+      // window.scrollY keeps the animation right wherever it sits on the page.
+      const viewport = window.innerHeight;
+      const scrolledIn = Math.max(0, viewport - section.getBoundingClientRect().top);
 
       // Rise effect for background mine
       if (backgroundRef.current) {
-        const maxTranslation = sectionHeight * 0.4; // Limit the translation to 80% of section height
-        const translation = Math.min(scrollPosition * 0.5, maxTranslation); // Parallax speed factor 0.5
+        const maxTranslation = viewport * 0.4; // Limit how far the mine rises
+        const translation = Math.min(scrolledIn * 0.5, maxTranslation); // Parallax speed factor 0.5
         backgroundRef.current.style.transform = `translateY(-${translation}px)`;
       }
 
       // Slight scroll effect for the flag
       if (flagRef.current) {
-        const flagTranslation = Math.min(scrollPosition * 0.02, 50); // Move the flag only a few pixels (limited to 5px)
+        const flagTranslation = Math.min(scrolledIn * 0.02, 50); // Move the flag only a few pixels
         flagRef.current.style.transform = `translateY(${flagTranslation}px)`; // slight translation
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
   }, []);
 

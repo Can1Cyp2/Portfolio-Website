@@ -5,6 +5,17 @@ import "./ProjectsSection.css";
 import { Link } from "react-router-dom";
 import { VITE_BASE_URL } from "../App";
 
+interface ProjectItem {
+  id: string;
+  title: string;
+  description: string;
+  longDescription: string;
+  image: string;
+  githubUrl: string;
+  learnMoreLink?: string;
+  storeLinks?: { label: string; url: string }[];
+}
+
 const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<null | {
     title: string;
@@ -12,6 +23,7 @@ const ProjectsSection: React.FC = () => {
     image: string;
     githubUrl: string;
     learnMoreLink?: string;
+    storeLinks?: { label: string; url: string }[];
   }>(null);
 
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -47,13 +59,13 @@ const ProjectsSection: React.FC = () => {
     };
   }, []);
 
-  // Featured projects (top 3)
-  const featuredProjects = [
+  // Featured projects (top 3: VoiceVault, Purrwood, FretFind)
+  const featuredProjects: ProjectItem[] = [
     {
       id: "project5",
       title: "VoiceVault",
       description:
-        "A React Native application for exploring vocal ranges of artists and songs.",
+        "A React Native application for exploring vocal ranges of artists and songs. Live on iOS and Android.",
       longDescription: `
         VoiceVault is an innovative mobile application designed for music enthusiasts and professionals to explore vocal ranges of artists and songs.<br>
     <br>
@@ -70,11 +82,85 @@ const ProjectsSection: React.FC = () => {
         - Includes an interactive piano interface for users to explore basic notes (C, D, E).<br>
         - Provides visual and auditory feedback for an engaging learning experience.<br>
     <br>
+        Release:<br>
+        - Available now on the Apple App Store and Google Play<br>
       `,
       image: "/pictures/ProjectsSection/voiceVault/voiceVaultPic.jpg",
       githubUrl: "https://github.com/Can1Cyp2/VoiceVault",
       learnMoreLink: `${VITE_BASE_URL}voicevault-users`,
+      storeLinks: [
+        { label: "App Store", url: "https://apps.apple.com/us/app/voicevault/id6741833897" },
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.can1cyp2.VoiceVault" },
+      ],
     },
+    {
+      id: "project17",
+      title: "Purrwood: Cat Collector",
+      description:
+        "A cozy cat-collecting game for iPhone: explore a world, bring cats home, furnish their rooms, and play mini-games. Live on the App Store.",
+      longDescription: `
+        Purrwood: Cat Collector is a cozy, portrait-mode cat-collecting game, published on the iOS App Store. Explore enchanted forests, spooky marshes and a bustling town, invite cats home, and build them a place to live.<br><br>
+
+        Key Features:<br>
+        - 75+ collectible cats, from real-world breeds to cats from magical realms<br>
+        - Explore a large world with a joystick, with seasonal areas such as the winter festival<br>
+        - Care for your cats: feed them, furnish their rooms, and keep them happy so they stay<br>
+        - Cozy mini-games, plus a leaderboard for level, weekly XP and cats collected<br>
+        - Free to play, with optional in-app purchases<br><br>
+
+        Technologies Used:<br>
+        - React Native with Expo and TypeScript<br>
+        - Skia for the vector-drawn game world, with Zustand for state management<br>
+        - Supabase for accounts, cloud saves and leaderboards, with server-side checks to prevent cheating<br>
+        - StoreKit 2 for in-app purchases and AdMob for rewarded videos<br><br>
+
+        Release:<br>
+        - Available now on the Apple App Store for iPhone<br>
+        - Actively updated with new content, areas and features<br>
+      `,
+      image: "/pictures/ProjectsSection/purrwood/purrwoodPic.png",
+      githubUrl:
+        "https://apps.apple.com/us/app/purrwood-cat-collector/id6813100466",
+      storeLinks: [
+        { label: "App Store", url: "https://apps.apple.com/us/app/purrwood-cat-collector/id6813100466" },
+      ],
+    },
+    {
+      id: "project18",
+      title: "FretFind - Reverse Chord Finder",
+      description:
+        "A React Native app that works in reverse: tap notes on a guitar fretboard and it identifies the chords and explains the music theory. Live on iOS and Android.",
+      longDescription: `
+        FretFind is a mobile app for self-taught guitarists who can hold a chord shape but don't know what it's called. Instead of starting from a chord name, you tap notes on an interactive fretboard and FretFind names the matching chords in real time, explaining the theory in plain language.<br><br>
+
+        Key Features:<br>
+        - Interactive six-string fretboard (frets 0 to 22) with note playback and strumming<br>
+        - Real-time matching against 31 chord types, ranked as Perfect, Partial or Weak, with inversion and slash-chord detection<br>
+        - Chord breakdowns showing the notes, intervals and formula behind each result<br>
+        - Generated playable shapes that stay correct in any tuning<br>
+        - Nine tuning presets plus a custom tuning builder<br>
+        - Progression builder (up to 12 chords) with key detection and "Chords That Fit" suggestions<br>
+        - Plucked-string audio synthesized on the device, and fully functional offline<br><br>
+
+        Technologies Used:<br>
+        - React Native and Expo with TypeScript<br>
+        - A standalone chord engine with no React dependencies, covered by automated tests<br>
+        - Optional Supabase account for cloud-saved progressions<br><br>
+
+        Release:<br>
+        - Available now on the Apple App Store and Google Play<br>
+      `,
+      image: "/pictures/ProjectsSection/fretFind/fretFindPic.jpg",
+      githubUrl: "https://github.com/Can1Cyp2/FretFind",
+      storeLinks: [
+        { label: "App Store", url: "https://apps.apple.com/us/app/fretfind/id6759975369" },
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.can1cyp2.fretfind" },
+      ],
+    },
+  ];
+
+  // All other projects
+  const otherProjects: ProjectItem[] = [
     {
       id: "project15",
       title: "OwnItSooner - Mortgage Calculator",
@@ -129,10 +215,32 @@ const ProjectsSection: React.FC = () => {
       image: "/pictures/ProjectsSection/poetry/poetryPic.png",
       githubUrl: "https://github.com/Can1Cyp2/poetry-website",
     },
-  ];
+    {
+      id: "project19",
+      title: "MIDI to Clone Hero Chart Converter",
+      description:
+        "A browser-based tool that converts drum parts from MIDI and Guitar Pro files into Clone Hero and Moonscraper chart files.",
+      longDescription: `
+        The MIDI to Clone Hero Chart Converter is a web tool that turns drum parts from MIDI and Guitar Pro files into playable Clone Hero and Moonscraper <code>.chart</code> files, cutting down the manual work of drum chart authoring.<br><br>
 
-  // All other projects
-  const otherProjects = [
+        Key Features:<br>
+        - Accepts .mid, .midi, .gp, .gpif and .gpx files and exports a .chart file with drum difficulty sections<br>
+        - Maps drum notes onto a 4-lane pro-drums layout, with optional cymbal markers<br>
+        - Preserves tempo and time-signature timing so charts stay in sync<br>
+        - Manual remap rules and settings for non-standard MIDI note layouts<br>
+        - Diagnostics panel showing what mapped successfully and what didn't<br><br>
+
+        Technologies Used:<br>
+        - TypeScript with Vite for the web app<br>
+        - Custom MIDI and Guitar Pro parsing and conversion logic<br><br>
+
+        Deployment:<br>
+        - Hosted on GitHub Pages<br>
+      `,
+      image: "/pictures/ProjectsSection/midiToCH/midiToCHPic.png",
+      githubUrl: "https://github.com/Can1Cyp2/MIDItoCH-Chart",
+      learnMoreLink: "https://can1cyp2.github.io/MIDItoCH-Chart/",
+    },
     {
       id: "project6",
       title: "BuyEase",
@@ -405,6 +513,7 @@ const ProjectsSection: React.FC = () => {
                   image: project.image,
                   githubUrl: project.githubUrl,
                   learnMoreLink: project.learnMoreLink,
+                  storeLinks: project.storeLinks,
                 })
               }
             >
@@ -430,6 +539,7 @@ const ProjectsSection: React.FC = () => {
                       image: project.image,
                       githubUrl: project.githubUrl,
                       learnMoreLink: project.learnMoreLink,
+                  storeLinks: project.storeLinks,
                     });
                   }}
                 >
@@ -458,6 +568,7 @@ const ProjectsSection: React.FC = () => {
                   image: project.image,
                   githubUrl: project.githubUrl,
                   learnMoreLink: project.learnMoreLink,
+                  storeLinks: project.storeLinks,
                 })
               }
             />
@@ -639,8 +750,41 @@ const ProjectsSection: React.FC = () => {
                       ? "Visit VoiceVault Landing Page"
                       : selectedProject.title === "Vocal Coach Site"
                         ? "[*NOT YET FINISHED*] Visit Vocal Coach Live Site [*NOT YET FINISHED*]"
-                        : "Learn More"}
+                        : selectedProject.title ===
+                            "MIDI to Clone Hero Chart Converter"
+                          ? "Try the Live Converter"
+                          : "Learn More"}
                   </Link>
+                </div>
+              )}
+              {selectedProject?.storeLinks && (
+                <div
+                  style={{
+                    marginTop: "1.5rem",
+                    display: "flex",
+                    gap: "12px",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  {selectedProject.storeLinks.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        padding: "10px 22px",
+                        borderRadius: "6px",
+                        background: "#3b82f6",
+                        color: "#ffffff",
+                        fontSize: "1rem",
+                        fontWeight: 500,
+                        textDecoration: "none",
+                      }}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
                 </div>
               )}
             </div>

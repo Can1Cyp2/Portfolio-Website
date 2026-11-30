@@ -61,6 +61,11 @@
   transition: all 0.3s ease;
 }
 
+.cv-link-button {
+  display: inline-block;
+  text-decoration: none;
+}
+
 .toggle-resume-button:hover {
   background: linear-gradient(135deg, #2563eb, #4f46e5);
   transform: translateY(-2px);

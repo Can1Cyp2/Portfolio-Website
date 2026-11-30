@@ -1,0 +1,359 @@
+/* Purrwood: art on the left, text leaning right */
+.purrwood-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem 5rem;
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(
+      circle at 25% 50%,
+      rgba(167, 139, 250, 0.16),
+      transparent 55%
+    ),
+    #1a1a1a;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Art side */
+.purrwood-art {
+  position: relative;
+  flex: 0 0 42%;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.purrwood-icon-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+.purrwood-icon {
+  position: relative;
+  z-index: 1;
+  width: min(280px, 60vw);
+  height: auto;
+  border-radius: 22%;
+  cursor: pointer;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45),
+    0 0 60px rgba(167, 139, 250, 0.35);
+  animation: purrwoodBob 4s ease-in-out infinite;
+  transition: filter 0.3s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.purrwood-icon:hover {
+  filter: brightness(1.08);
+}
+
+.purrwood-icon:active {
+  transform: scale(0.95);
+}
+
+@keyframes purrwoodBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+/* Paw prints that fade in one after another, like a cat walking by */
+.purrwood-paw {
+  position: absolute;
+  font-size: 2.2rem;
+  opacity: 0;
+  z-index: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+  animation: purrwoodPaw 5.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes purrwoodPaw {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  12% {
+    opacity: 0.85;
+    scale: 1;
+  }
+  45% {
+    opacity: 0.85;
+    scale: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* Cat heads that peek out from behind the icon when it is tapped */
+.purrwood-popup {
+  position: absolute;
+  left: 50%;
+  bottom: 70%;
+  width: 130px;
+  height: 130px;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  animation: purrwoodPeek 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes purrwoodPeek {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--pop-x)), 90px) scale(0.5)
+      rotate(0deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--pop-x)), -95px) scale(1.12)
+      rotate(var(--pop-tilt));
+  }
+  36% {
+    transform: translate(calc(-50% + var(--pop-x)), -70px) scale(1)
+      rotate(var(--pop-tilt));
+  }
+  78% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--pop-x)), -70px) scale(1)
+      rotate(var(--pop-tilt));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--pop-x)), 90px) scale(0.5)
+      rotate(0deg);
+  }
+}
+
+.purrwood-counter {
+  position: relative;
+  z-index: 2;
+  margin-top: 2rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  background: #222222;
+  border: 1px solid #333333;
+  color: #d0d0d0;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+/* Text side */
+.purrwood-content {
+  z-index: 2;
+  flex: 1 1 50%;
+  max-width: 52%;
+  text-align: right;
+}
+
+.purrwood-content p {
+  font-size: 1.75rem;
+  color: #cccccc;
+  margin-bottom: 1.25rem;
+  padding-top: 1rem;
+  line-height: 1.5;
+}
+
+.purrwood-content p.purrwood-tech {
+  font-size: 1.35rem;
+  color: #a8a8b8;
+}
+
+.purrwood-features-list {
+  margin: 0.5em 0 1.5em;
+  padding: 0;
+  list-style: none;
+  color: #f3f3f3;
+  font-size: 1.4rem;
+}
+
+.purrwood-features-list li {
+  margin-bottom: 0.5em;
+  line-height: 1.5;
+}
+
+.purrwood-features-list li::after {
+  content: " 🐾";
+}
+
+.purrwood-container a.purrwood-store-button {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.7rem 1.5rem;
+  border: 2px solid #3b82f6;
+  border-radius: 6px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.purrwood-container a.purrwood-store-button:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Title link with the same subtle shimmer the other projects use */
+.purrwood-title-link {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+}
+
+.purrwood-title-link h1 {
+  font-size: 4.2rem;
+  margin: 0 0 1rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+  color: white;
+  line-height: 1.1;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff 0%,
+    #c4b5fd 20%,
+    #ffffff 40%,
+    #c4b5fd 60%,
+    #ffffff 80%,
+    #ffffff 100%
+  );
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  animation: purrwoodShimmer 8s ease-in-out infinite;
+}
+
+@keyframes purrwoodShimmer {
+  0%,
+  85% {
+    background-position: -200% 0;
+    -webkit-text-fill-color: white;
+  }
+  90% {
+    background-position: -100% 0;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.7);
+  }
+  95% {
+    background-position: 0% 0;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.5);
+  }
+  97% {
+    background-position: 100% 0;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.7);
+  }
+  100% {
+    background-position: 200% 0;
+    -webkit-text-fill-color: white;
+  }
+}
+
+.purrwood-title-link h1:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .purrwood-icon,
+  .purrwood-paw,
+  .purrwood-title-link h1 {
+    animation: none;
+  }
+  .purrwood-popup {
+    animation: purrwoodFade 1.8s linear forwards;
+    transform: translate(calc(-50% + var(--pop-x)), -70px);
+  }
+  .purrwood-paw {
+    opacity: 0.5;
+  }
+}
+
+@keyframes purrwoodFade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1200px) {
+  .purrwood-container {
+    padding: 3rem 2rem;
+  }
+  .purrwood-title-link h1 {
+    font-size: 3.4rem;
+  }
+  .purrwood-content p {
+    font-size: 1.5rem;
+  }
+  .purrwood-features-list {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .purrwood-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding: 3rem 1.5rem;
+    gap: 1.5rem;
+  }
+  .purrwood-art {
+    flex: none;
+    width: 100%;
+    height: 340px;
+  }
+  .purrwood-icon {
+    width: 200px;
+  }
+  .purrwood-content {
+    max-width: 100%;
+    text-align: right;
+  }
+  .purrwood-title-link h1 {
+    font-size: 2.6rem;
+  }
+  .purrwood-content p {
+    font-size: 1.3rem;
+  }
+  .purrwood-content p.purrwood-tech {
+    font-size: 1.1rem;
+  }
+  .purrwood-features-list {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .purrwood-title-link h1 {
+    font-size: 2.1rem;
+  }
+  .purrwood-content p {
+    font-size: 1.15rem;
+  }
+}

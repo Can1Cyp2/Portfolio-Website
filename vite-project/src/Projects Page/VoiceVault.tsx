@@ -30,7 +30,26 @@ const VoiceVault: React.FC = () => {
       <p>
         The app combines a sleek design with powerful functionality, offering
         a seamless experience for music enthusiasts and professionals alike.
+        Now available on iOS and Android.
       </p>
+      <div className="voicevault-store-buttons">
+        <a
+          href="https://apps.apple.com/us/app/voicevault/id6741833897"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="voicevault-store-button"
+        >
+          App Store
+        </a>
+        <a
+          href="https://play.google.com/store/apps/details?id=com.can1cyp2.VoiceVault"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="voicevault-store-button voicevault-store-button-alt"
+        >
+          Google Play
+        </a>
+      </div>
     </div>
 
       {/* Piano Section on the Right */ }
