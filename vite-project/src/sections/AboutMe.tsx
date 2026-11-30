@@ -7,18 +7,18 @@ const AboutMe: React.FC = () => {
       <h2>About Me</h2>
       <div className="about-me-text">
         <p>
-          I am a 22-year-old graduate of the Computer Science program at York
-          University's Lassonde School of Engineering. I completed my studies at
-          the end of 2024 with a GPA over 3.3. I am currently pursuing Honours
-          studies. I completed high school in June 2021 with greater than a 90%
+          I am a 23-year-old graduate of the Computer Science program at York
+          University's Lassonde School of Engineering. I earned my Bachelor of Arts in
+          December 2024 and am now pursuing my Honours degree (expected April
+          2026). I completed high school in June 2021 with greater than a 90%
           grade average at Monarch Park Collegiate Institute.
         </p>
         <p>
           I am passionate about technology and music, with extensive knowledge
           in coding languages such as Python, C++, JavaScript, TypeScript, CSS,
           and HTML. One of my proudest achievements is building this portfolio
-          website to showcase my work. Additionally, I am a self-taught
-          musician, proficient in guitar, piano, and drums, now also commiting
+          website to showcase my work, but also making multiple music-related learning applications, such as VoiceVault and FretFind. 
+          Additionally, I am a self-taught musician, proficient in guitar, piano, and drums, now also commiting
           myself to vocal training.
         </p>
       </div>
@@ -57,7 +57,7 @@ const AboutMe: React.FC = () => {
             <li>Graduated high school with high honours (+90%).</li>
             <li>
               Graduated from the Computer Science program at York University
-              with a 3.3+ GPA.
+              with a B+ GPA.
             </li>
           </ul>
         </div>

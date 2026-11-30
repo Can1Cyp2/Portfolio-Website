@@ -4,7 +4,7 @@
   justify-content: center;
   align-items: flex-start; /* Align text to the left */
   padding-left: 5rem; /* Move content closer to the left */
-  height: 100vh; /* Take up the full viewport height */
+  min-height: 100vh; /* Take up the full viewport height */
   width: 100%;
   background-color: #1a1a1a; /* Keep the background dark */
   color: #ffffff; /* White text */

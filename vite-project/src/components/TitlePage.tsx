@@ -101,8 +101,6 @@ const TitlePage: React.FC<TitlePageProps> = ({ id }) => {
           muted
           controls={false}
           preload="auto"
-          // @ts-expect-error webkit-playsinline is a non-standard attribute for older iOS
-          webkit-playsinline="true"
         >
           <source src="./videos/TitleBackgroundVideo.mp4" type="video/mp4" />
           Your browser does not support the video tag.

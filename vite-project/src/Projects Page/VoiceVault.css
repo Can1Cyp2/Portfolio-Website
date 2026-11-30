@@ -4,7 +4,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 5rem;
-  height: 100vh;
+  min-height: 100vh; /* grow with content so the title is never clipped */
+  box-sizing: border-box;
   width: 100%;
   background-color: #1a1a1a;
   color: #ffffff;
@@ -29,6 +30,44 @@
   color: #cccccc;
   margin-bottom: 1.5rem;
   padding-top: 2rem;
+}
+
+/* Store buttons */
+.voicevault-store-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.voicevault-container a.voicevault-store-button {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border: 2px solid #3b82f6;
+  border-radius: 6px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.voicevault-container a.voicevault-store-button:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.voicevault-container a.voicevault-store-button-alt {
+  background: transparent;
+  color: #93c5fd;
+}
+
+.voicevault-container a.voicevault-store-button-alt:hover {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: #3b82f6;
 }
 
 /* Piano Section */

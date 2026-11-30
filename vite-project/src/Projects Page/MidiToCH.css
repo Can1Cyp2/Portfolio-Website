@@ -1,0 +1,452 @@
+/* MIDI to Clone Hero: text leaning left, note highway on the right */
+.miditoch-container {
+  --ch-green: #22c55e;
+  --ch-red: #ef4444;
+  --ch-yellow: #facc15;
+  --ch-blue: #3b82f6;
+  --ch-orange: #f97316;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem 5rem;
+  min-height: 100vh;
+  width: 100%;
+  background: #1a1a1a;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.miditoch-content {
+  z-index: 2;
+  flex: 1 1 50%;
+  max-width: 50%;
+  text-align: left;
+}
+
+.miditoch-content p {
+  font-size: 1.75rem;
+  color: #cccccc;
+  margin-bottom: 1.25rem;
+  padding-top: 1rem;
+  line-height: 1.5;
+}
+
+.miditoch-features-list {
+  margin: 0.5em 0 1.5em;
+  padding-left: 1.5em;
+  list-style: disc;
+  color: #f3f3f3;
+  font-size: 1.4rem;
+}
+
+.miditoch-features-list li {
+  margin-bottom: 0.5em;
+  line-height: 1.5;
+}
+
+.miditoch-features-list li:nth-child(1)::marker {
+  color: var(--ch-green);
+}
+.miditoch-features-list li:nth-child(2)::marker {
+  color: var(--ch-red);
+}
+.miditoch-features-list li:nth-child(3)::marker {
+  color: var(--ch-yellow);
+}
+.miditoch-features-list li:nth-child(4)::marker {
+  color: var(--ch-blue);
+}
+
+.miditoch-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.miditoch-container a.miditoch-button {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border: 2px solid #3b82f6;
+  border-radius: 6px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.miditoch-container a.miditoch-button:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.miditoch-container a.miditoch-button-alt {
+  background: transparent;
+  color: #93c5fd;
+}
+
+.miditoch-container a.miditoch-button-alt:hover {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: #3b82f6;
+}
+
+/* Title link with the same subtle shimmer the other projects use */
+.miditoch-title-link {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+}
+
+.miditoch-title-link h1 {
+  font-size: 4.2rem;
+  margin: 0 0 1rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+  color: white;
+  line-height: 1.1;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff 0%,
+    #f97316 20%,
+    #ffffff 40%,
+    #ef4444 60%,
+    #ffffff 80%,
+    #ffffff 100%
+  );
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  animation: miditochShimmer 8s ease-in-out infinite;
+}
+
+@keyframes miditochShimmer {
+  0%,
+  85% {
+    background-position: -200% 0;
+    -webkit-text-fill-color: white;
+  }
+  90% {
+    background-position: -100% 0;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.7);
+  }
+  95% {
+    background-position: 0% 0;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.5);
+  }
+  97% {
+    background-position: 100% 0;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.7);
+  }
+  100% {
+    background-position: 200% 0;
+    -webkit-text-fill-color: white;
+  }
+}
+
+.miditoch-title-link h1:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 8px;
+}
+
+/* Demo side */
+.miditoch-demo {
+  z-index: 2;
+  flex: 0 0 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.miditoch-files {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.05rem;
+}
+
+.miditoch-file {
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  background: #262626;
+  border: 1px solid #3a3a3a;
+  color: #d4d4d4;
+}
+
+.miditoch-file-out {
+  border: 2px solid #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.miditoch-arrow {
+  color: #a1a1aa;
+  font-size: 1.4rem;
+  animation: miditochArrow 1.6s ease-in-out infinite;
+}
+
+@keyframes miditochArrow {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+/* The highway is tilted back for the classic Clone Hero look */
+.miditoch-highway-wrapper {
+  width: 100%;
+  max-width: 440px;
+  perspective: 520px;
+  perspective-origin: 50% 0%;
+}
+
+.miditoch-highway {
+  position: relative;
+  height: 380px;
+  display: flex;
+  transform: rotateX(38deg);
+  transform-origin: 50% 100%;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  background: #101010;
+  border: 2px solid #2d2d2d;
+  box-shadow: none;
+}
+
+.miditoch-lane {
+  flex: 1;
+  border-right: 2px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.miditoch-lane:last-of-type {
+  border-right: none;
+}
+
+
+
+
+
+
+
+.miditoch-note {
+  position: absolute;
+  top: -10%;
+  width: 14%;
+  height: 24px;
+  margin-left: -7%;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: top;
+}
+
+.miditoch-note-green {
+  background: var(--ch-green);
+  box-shadow: 0 0 14px var(--ch-green);
+}
+.miditoch-note-red {
+  background: var(--ch-red);
+  box-shadow: 0 0 14px var(--ch-red);
+}
+.miditoch-note-yellow {
+  background: var(--ch-yellow);
+  box-shadow: 0 0 14px var(--ch-yellow);
+}
+.miditoch-note-blue {
+  background: var(--ch-blue);
+  box-shadow: 0 0 14px var(--ch-blue);
+}
+.miditoch-note-orange {
+  background: var(--ch-orange);
+  box-shadow: 0 0 14px var(--ch-orange);
+}
+
+@keyframes miditochHit {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.9, 1.5);
+    opacity: 0;
+  }
+}
+
+.miditoch-note-hit {
+  animation: miditochHit 0.28s ease-out forwards;
+}
+
+.miditoch-hitline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+}
+
+.miditoch-pads {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: -0.25rem;
+}
+
+.miditoch-pad {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 4px solid #222;
+  cursor: pointer;
+  background: #f5f5f5;
+  box-shadow: none;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.miditoch-pad-green {
+  outline: 4px solid var(--ch-green);
+}
+.miditoch-pad-red {
+  outline: 4px solid var(--ch-red);
+}
+.miditoch-pad-yellow {
+  outline: 4px solid var(--ch-yellow);
+}
+.miditoch-pad-blue {
+  outline: 4px solid var(--ch-blue);
+}
+.miditoch-pad-orange {
+  outline: 4px solid var(--ch-orange);
+}
+
+.miditoch-pad:hover {
+  transform: translateY(-2px);
+}
+
+.miditoch-pad-hit {
+  transform: scale(0.88);
+}
+
+.miditoch-pad-green.miditoch-pad-hit {
+  background: var(--ch-green);
+}
+.miditoch-pad-red.miditoch-pad-hit {
+  background: var(--ch-red);
+}
+.miditoch-pad-yellow.miditoch-pad-hit {
+  background: var(--ch-yellow);
+}
+.miditoch-pad-blue.miditoch-pad-hit {
+  background: var(--ch-blue);
+}
+.miditoch-pad-orange.miditoch-pad-hit {
+  background: var(--ch-orange);
+}
+
+.miditoch-pad-press {
+  transform: scale(0.9);
+  background: #d4d4d8;
+}
+
+.miditoch-status {
+  min-height: 1.6rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #e4e4e7;
+  text-align: center;
+}
+
+.miditoch-stats {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.95rem;
+  color: #a1a1aa;
+}
+
+.miditoch-caption {
+  font-size: 0.9rem;
+  color: #71717a;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miditoch-title-link h1,
+  .miditoch-arrow {
+    animation: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .miditoch-container {
+    padding: 3rem 2rem;
+  }
+  .miditoch-title-link h1 {
+    font-size: 3.4rem;
+  }
+  .miditoch-content p {
+    font-size: 1.5rem;
+  }
+  .miditoch-features-list {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .miditoch-container {
+    flex-direction: column;
+    min-height: 0;
+    padding: 3rem 1.5rem;
+    gap: 2rem;
+  }
+  .miditoch-content,
+  .miditoch-demo {
+    max-width: 100%;
+    flex: none;
+    width: 100%;
+  }
+  .miditoch-title-link h1 {
+    font-size: 2.6rem;
+  }
+  .miditoch-content p {
+    font-size: 1.3rem;
+  }
+  .miditoch-features-list {
+    font-size: 1.1rem;
+  }
+  .miditoch-highway {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .miditoch-title-link h1 {
+    font-size: 2.1rem;
+  }
+  .miditoch-content p {
+    font-size: 1.15rem;
+  }
+  .miditoch-pad {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+}

@@ -19,6 +19,9 @@ import VoiceVault from "./VoiceVault";
 import GuitarScaleVisualizer from "./GuitarScaleVisualizer";
 import VocalSite from "./VocalSite";
 import OwnItSooner from "./OwnItSooner";
+import Purrwood from "./Purrwood";
+import FretFind from "./FretFind";
+import MidiToCH from "./MidiToCH";
 
 const ProjectsPage: React.FC = () => {
   const location = useLocation();
@@ -43,7 +46,7 @@ const ProjectsPage: React.FC = () => {
       {/* Projects Header */}
       <div className="projects-header">
         <h1 className="projects-title">My Projects</h1>
-        <h3 className="projects-page-subtitle" style={{ fontWeight: 400, fontSize: '1.1em', margin: 0 }}>(In no particular order)</h3>
+        <h3 className="projects-page-subtitle" style={{ fontWeight: 400, fontSize: '1.1em', margin: 0 }}>An interactive view of my projects</h3>
         <h2 className="projects-page-subtitle">
           All Projects Listed Here Can be found at:
         </h2>
@@ -60,30 +63,54 @@ const ProjectsPage: React.FC = () => {
         </p>
       </div>
 
+      {/* Quick navigation */}
+      <nav className="projects-nav" aria-label="Jump to a project">
+        <a href="#voicevault">VoiceVault</a>
+        <a href="#purrwood">Purrwood</a>
+        <a href="#fretfind">FretFind</a>
+        <a href="#more-projects">More projects</a>
+      </nav>
+
       {/* Projects Sections */}
       <div className="projects-page">
-        <section id="minesweeper">
-          <MineSweeper />
-        </section>
+        <h2 className="projects-group-title">Featured Projects</h2>
 
-        <section id="guitar-scale-visualizer">
-          <GuitarScaleVisualizer />
-        </section>
-
+        {/* Featured: text left, right, left */}
         <section id="voicevault">
           <VoiceVault />
         </section>
 
-        <section id="jump-game">
-          <JumpGame />
+        <section id="purrwood">
+          <Purrwood />
+        </section>
+
+        <section id="fretfind">
+          <FretFind />
+        </section>
+
+        <h2 className="projects-group-title" id="more-projects">
+          More Projects
+        </h2>
+
+        {/* The rest keep alternating, starting with text leaning right */}
+        <section id="guitar-scale-visualizer">
+          <GuitarScaleVisualizer />
+        </section>
+
+        <section id="miditoch">
+          <MidiToCH />
+        </section>
+
+        <section id="vocalsite">
+          <VocalSite />
         </section>
 
         <section id="ownitsooner">
           <OwnItSooner />
         </section>
 
-        <section id="vocalsite">
-          <VocalSite />
+        <section id="BuyEase">
+          <BuyEase />
         </section>
 
         <section id="poetry">
@@ -94,20 +121,20 @@ const ProjectsPage: React.FC = () => {
           <PoetryBackend />
         </section>
 
-        <section id="word-guesser">
-          <WordGuesser />
-        </section>
-
-        <section id="BuyEase">
-          <BuyEase />
-        </section>
-
-        <section id="fan-page">
-          <FanPage />
+        <section id="minesweeper">
+          <MineSweeper />
         </section>
 
         <section id="sudoku-game">
           <SudokuGame />
+        </section>
+
+        <section id="word-guesser">
+          <WordGuesser />
+        </section>
+
+        <section id="jump-game">
+          <JumpGame />
         </section>
 
         <section id="recreation-2048">
@@ -118,11 +145,14 @@ const ProjectsPage: React.FC = () => {
           <BlobCounting />
         </section>
 
+        <section id="fan-page">
+          <FanPage />
+        </section>
+
+        {/* Early university work stays centered, as the finale */}
         <section id="university-projects-compilation">
           <UniversityProjectsCompilation />
         </section>
-
-        
       </div>
     </>
   );

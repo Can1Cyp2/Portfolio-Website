@@ -1,0 +1,396 @@
+/* FretFind: text leaning left, interactive fretboard on the right */
+.fretfind-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem 5rem;
+  min-height: 100vh;
+  width: 100%;
+  background: #1a1a1a;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.fretfind-content {
+  z-index: 2;
+  flex: 1 1 50%;
+  max-width: 50%;
+  text-align: left;
+}
+
+.fretfind-content p {
+  font-size: 1.75rem;
+  color: #cccccc;
+  margin-bottom: 1.25rem;
+  padding-top: 1rem;
+  line-height: 1.5;
+}
+
+.fretfind-features-list {
+  margin: 0.5em 0 1.5em;
+  padding-left: 1.5em;
+  list-style: disc;
+  color: #f3f3f3;
+  font-size: 1.4rem;
+}
+
+.fretfind-features-list li {
+  margin-bottom: 0.5em;
+  line-height: 1.5;
+}
+
+.fretfind-features-list li::marker {
+  color: #60a5fa;
+}
+
+.fretfind-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.fretfind-container a.fretfind-store-button {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border: 2px solid #3b82f6;
+  border-radius: 6px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.fretfind-container a.fretfind-store-button:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.fretfind-container a.fretfind-store-button-alt {
+  background: transparent;
+  color: #93c5fd;
+}
+
+.fretfind-container a.fretfind-store-button-alt:hover {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: #3b82f6;
+}
+
+/* Title link with the same subtle shimmer the other projects use */
+.fretfind-title-link {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+}
+
+.fretfind-title-link h1 {
+  font-size: 4.5rem;
+  margin: 0 0 1rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+  color: white;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff 0%,
+    #60a5fa 20%,
+    #ffffff 40%,
+    #a78bfa 60%,
+    #ffffff 80%,
+    #ffffff 100%
+  );
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  animation: fretfindShimmer 8s ease-in-out infinite;
+}
+
+@keyframes fretfindShimmer {
+  0%,
+  85% {
+    background-position: -200% 0;
+    -webkit-text-fill-color: white;
+  }
+  90% {
+    background-position: -100% 0;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.7);
+  }
+  95% {
+    background-position: 0% 0;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.5);
+  }
+  97% {
+    background-position: 100% 0;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.7);
+  }
+  100% {
+    background-position: 200% 0;
+    -webkit-text-fill-color: white;
+  }
+}
+
+.fretfind-title-link h1:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 8px;
+}
+
+/* Interactive fretboard */
+.fretfind-demo {
+  z-index: 2;
+  flex: 0 0 44%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.fretfind-demo-title {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.fretfind-board {
+  width: 100%;
+  max-width: 560px;
+  padding: 1rem 1rem 1rem 0.5rem;
+  border-radius: 8px;
+  background: #121212;
+  border: 1px solid #333333;
+  box-shadow: none;
+}
+
+.fretfind-fret-numbers,
+.fretfind-string-row {
+  display: grid;
+  grid-template-columns: 1.6rem repeat(6, 1fr);
+  align-items: center;
+}
+
+.fretfind-fret-number {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #6b7280;
+  padding-bottom: 0.35rem;
+}
+
+.fretfind-string-label {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.fretfind-cell {
+  position: relative;
+  height: 2.6rem;
+  background: transparent;
+  border: none;
+  border-left: 3px solid #4b5563;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fretfind-cell-open {
+  border-left: 3px solid #9ca3af;
+}
+
+.fretfind-string-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: #6b7280;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.fretfind-cell:hover::before {
+  content: "";
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 1;
+}
+
+.fretfind-cell-active::before {
+  display: none;
+}
+
+.fretfind-note {
+  position: relative;
+  z-index: 2;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  background: #4a6fa5;
+  box-shadow: none;
+  animation: fretfindPop 0.28s ease-out;
+}
+
+@keyframes fretfindPop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.25);
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.fretfind-result {
+  min-height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.fretfind-result-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8aa399;
+}
+
+.fretfind-result-chord {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  animation: fretfindPop 0.35s ease-out;
+}
+
+.fretfind-result-alt,
+.fretfind-result-hint {
+  font-size: 1.1rem;
+  color: #a8b0cc;
+}
+
+.fretfind-examples {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.fretfind-example-button {
+  padding: 0.5rem 1.1rem;
+  border-radius: 6px;
+  border: none;
+  background: #2a2a2a;
+  color: #d8d8d8;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.fretfind-example-button:hover {
+  background: #383838;
+}
+
+.fretfind-example-clear {
+  background: transparent;
+  color: #9ca3af;
+  box-shadow: inset 0 0 0 1px #333333;
+}
+
+.fretfind-example-clear:hover {
+  background: #2a2a2a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fretfind-title-link h1,
+  .fretfind-note,
+  .fretfind-result-chord {
+    animation: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .fretfind-container {
+    padding: 3rem 2rem;
+  }
+  .fretfind-title-link h1 {
+    font-size: 3.6rem;
+  }
+  .fretfind-content p {
+    font-size: 1.5rem;
+  }
+  .fretfind-features-list {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .fretfind-container {
+    flex-direction: column;
+    min-height: 0;
+    padding: 3rem 1.5rem;
+    gap: 2rem;
+  }
+  .fretfind-content,
+  .fretfind-demo {
+    max-width: 100%;
+    flex: none;
+    width: 100%;
+  }
+  .fretfind-title-link h1 {
+    font-size: 2.8rem;
+  }
+  .fretfind-content p {
+    font-size: 1.3rem;
+  }
+  .fretfind-features-list {
+    font-size: 1.1rem;
+  }
+  .fretfind-cell {
+    height: 2.3rem;
+  }
+  .fretfind-note {
+    width: 1.7rem;
+    height: 1.7rem;
+    font-size: 0.7rem;
+  }
+  .fretfind-result-chord {
+    font-size: 2.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .fretfind-title-link h1 {
+    font-size: 2.3rem;
+  }
+  .fretfind-content p {
+    font-size: 1.15rem;
+  }
+}

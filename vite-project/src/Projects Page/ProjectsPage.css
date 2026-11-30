@@ -126,3 +126,93 @@
     width: 100%; /* Full width to prevent overflow */
   }
 }
+
+/* Quick navigation under the header */
+.projects-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0 1rem 3rem;
+  background-color: #1a1a1a;
+}
+
+.projects-nav a {
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid #3b82f6;
+  background: transparent;
+  color: #93c5fd;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.projects-nav a:hover {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+/* Make every project section span the page */
+.projects-page > section {
+  width: 100%;
+  scroll-margin-top: 4rem; /* keep titles clear of the sticky header */
+}
+
+/* Vertical breathing room so decorations/titles never touch a section's edge
+   (the university compilation keeps its original spacing) */
+.projects-page > section:not(#university-projects-compilation) > :first-child {
+  padding-top: clamp(3.5rem, 8vh, 5.5rem);
+  padding-bottom: clamp(3rem, 6vh, 4.5rem);
+}
+
+/* "Featured Projects" / "More Projects" dividers */
+.projects-group-title {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 3rem 1rem 2rem;
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #1a1a1a;
+  scroll-margin-top: 4rem;
+}
+
+.projects-group-title::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 4px;
+  margin: 1rem auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #3b82f6, #a78bfa);
+  animation: groupTitleGrow 0.8s ease-out both;
+}
+
+@keyframes groupTitleGrow {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 90px;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-group-title {
+    font-size: 1.9rem;
+    padding: 2rem 1rem 1.25rem;
+  }
+
+  .projects-nav a {
+    font-size: 1rem;
+  }
+}
+
+/* Minesweeper's flag sticks out 70px above its title, so give it extra room */
+.projects-page > section#minesweeper > :first-child {
+  padding-top: calc(clamp(3.5rem, 8vh, 5.5rem) + 70px);
+}

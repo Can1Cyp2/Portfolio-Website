@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import Modal from "../components/Modal";
 import Header from "../components/Header";
 import { VITE_BASE_URL } from "../App";
 
@@ -23,22 +22,7 @@ const ExperiencePage: React.FC = () => {
   }, []);
 
   const openResumeInNewTab = () => {
-    window.open("/Portfolio-Website/Sebastian_Landry_Resume.pdf", "_blank");
-  };
-
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [showOldResume, setShowOldResume] = useState(false);
-
-  const handleImageClick = (imageUrl: string) => {
-    setSelectedImage(imageUrl);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedImage(null);
-  };
-
-  const handleShowOldResume = () => {
-    setShowOldResume(!showOldResume);
+    window.open(VITE_BASE_URL + "Sebastian_Landry_Resume.pdf", "_blank");
   };
 
   return (
@@ -54,7 +38,7 @@ const ExperiencePage: React.FC = () => {
             // Show embedded PDF for larger screens
             <div className="resume-embed-wrapper">
               <embed
-                src="/Portfolio-Website/Sebastian_Landry_Resume.pdf"
+                src={VITE_BASE_URL + "Sebastian_Landry_Resume.pdf"}
                 type="application/pdf"
                 className="resume-embed"
               />
@@ -73,28 +57,15 @@ const ExperiencePage: React.FC = () => {
           )}
         </div>
 
-        {/* Button to toggle old resume */}
-        <button className="toggle-resume-button" onClick={handleShowOldResume}>
-          {showOldResume ? "Hide Old 2-Page Resume" : "View Old 2-Page Resume"}
-        </button>
-
-        {/* Old Resume Images */}
-        {showOldResume && (
-          <div className="experience-images">
-            <img
-              src={VITE_BASE_URL + "pictures/ResumePage1.jpg"}
-              alt="Resume Page 1"
-              className="resume-image"
-              onClick={() => handleImageClick("/pictures/ResumePage1.jpg")}
-            />
-            <img
-              src={VITE_BASE_URL + "pictures/ResumePage2.jpg"}
-              alt="Resume Page 2"
-              className="resume-image"
-              onClick={() => handleImageClick("/pictures/ResumePage2.jpg")}
-            />
-          </div>
-        )}
+        {/* Masters application CV (4 pages) */}
+        <a
+          className="toggle-resume-button cv-link-button"
+          href={VITE_BASE_URL + "MSc_Academic_CV.pdf"}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View My 4-Page Masters Application CV
+        </a>
 
         {/* Licenses & Certifications Section */}
         <div className="certifications-section">
@@ -165,19 +136,6 @@ const ExperiencePage: React.FC = () => {
             </p>
           </div>
         </div>
-
-        {/* Modal for viewing resume */}
-        <Modal open={!!selectedImage} onClose={handleCloseModal}>
-          {selectedImage && (
-            <div className="modal-content">
-              <img
-                src={VITE_BASE_URL + selectedImage}
-                alt="Resume"
-                className="modal-image"
-              />
-            </div>
-          )}
-        </Modal>
       </section>
     </>
   );
