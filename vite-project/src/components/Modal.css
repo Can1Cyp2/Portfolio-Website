@@ -31,7 +31,29 @@
   color: #93c5fd;
 }
 
+.modal-column {
+  max-width: 50%;
+}
+
+.modal-details {
+  flex: 1;
+}
+
 @media (max-width: 768px) {
+  /* Stack the picture above the text on small screens */
+  .modal-column {
+    max-width: 100%;
+  }
+
+  .modal-details {
+    flex: 1 1 100%;
+  }
+
+  /* Leave room for the close button above the picture's link icon */
+  .modal-column:first-child {
+    margin-top: 44px;
+  }
+
   .modal {
     width: 90%;
     max-width: 90vw;

@@ -620,7 +620,7 @@ const ProjectsSection: React.FC = () => {
             }}
           >
             {/* Image Container */}
-            <div style={{ position: "relative", maxWidth: "50%" }}>
+            <div className="modal-column" style={{ position: "relative" }}>
               <img
                 src={VITE_BASE_URL + selectedProject.image}
                 alt={selectedProject.title}
@@ -673,9 +673,8 @@ const ProjectsSection: React.FC = () => {
 
             {/* Project Description */}
             <div
+              className="modal-column modal-details"
               style={{
-                flex: "1",
-                maxWidth: "50%",
                 textAlign: "left",
                 position: "relative",
                 padding: "20px",
@@ -737,8 +736,10 @@ const ProjectsSection: React.FC = () => {
                     color: "#60a5fa",
                   }}
                 >
-                  <Link
-                    to={selectedProject.learnMoreLink}
+                  <a
+                    href={selectedProject.learnMoreLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{
                       textDecoration: "underline",
                       fontWeight: "500",
@@ -754,7 +755,7 @@ const ProjectsSection: React.FC = () => {
                             "MIDI to Clone Hero Chart Converter"
                           ? "Try the Live Converter"
                           : "Learn More"}
-                  </Link>
+                  </a>
                 </div>
               )}
               {selectedProject?.storeLinks && (

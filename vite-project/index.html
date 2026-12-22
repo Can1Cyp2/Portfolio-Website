@@ -29,35 +29,18 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="/path/to/Modal.css" />
+    <!-- Restore the page a visitor asked for after 404.html sent them here -->
+    <script>
+      (function () {
+        var path = sessionStorage.getItem("redirectPath");
+        sessionStorage.removeItem("redirectPath");
+        if (path) history.replaceState(null, "", path);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <div id="modal"></div>
     <script type="module" src="/src/main.tsx"></script>
-
-    <!-- Intersection Observer Script -->
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const modals = document.querySelectorAll(".modal");
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("in-view");
-              }
-            });
-          },
-          {
-            threshold: 0.2, // Triggers when 20% of the modal is in view
-          }
-        );
-
-        modals.forEach((modal) => {
-          observer.observe(modal);
-        });
-      });
-    </script>
   </body>
 </html>

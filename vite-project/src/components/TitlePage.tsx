@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import "./TitlePage.css";
 import Header from "./Header";
+import { VITE_BASE_URL } from "../App";
 
 interface TitlePageProps {
   id?: string;
@@ -102,7 +103,10 @@ const TitlePage: React.FC<TitlePageProps> = ({ id }) => {
           controls={false}
           preload="auto"
         >
-          <source src="./videos/TitleBackgroundVideo.mp4" type="video/mp4" />
+          <source
+            src={VITE_BASE_URL + "videos/TitleBackgroundVideo.mp4"}
+            type="video/mp4"
+          />
           Your browser does not support the video tag.
         </video>
         <div className="overlay"></div>

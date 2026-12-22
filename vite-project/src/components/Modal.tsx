@@ -36,7 +36,8 @@ export default function Modal({ children, open, onClose }: Props) {
     fontSize: "1.5rem",
     fontWeight: "bold",
     cursor: "pointer",
-    color: "#333",
+    color: "#e8e8e8",
+    zIndex: 20,
   };
 
   if (!open) return null;
@@ -45,7 +46,11 @@ export default function Modal({ children, open, onClose }: Props) {
     <>
       <div style={OVERLAY_STYLES} onClick={onClose}></div>
       <div className="modal" style={MODAL_STYLES}>
-        <button style={CLOSE_BUTTON_STYLES} onClick={onClose}>
+        <button
+          style={CLOSE_BUTTON_STYLES}
+          onClick={onClose}
+          aria-label="Close"
+        >
           &times;
         </button>
         {children}
