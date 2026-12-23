@@ -32,19 +32,43 @@
   margin-bottom: 1.5rem;
 }
 
-.resume-embed-wrapper {
+.resume-actions {
   display: flex;
   justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  border-radius: 8px;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
 }
 
-.resume-embed {
-  width: 85%;
-  height: 70vh;
-  max-width: 100%;
-  border: none;
+.resume-action {
+  padding: 0.6rem 1.4rem;
+  border: 1px solid #60a5fa;
+  border-radius: 6px;
+  color: #93c5fd;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.resume-action:hover,
+.resume-action:focus-visible {
+  background-color: #60a5fa;
+  color: #181818;
+}
+
+.resume-page-link {
+  display: block;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.resume-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
 .toggle-resume-button {
@@ -154,13 +178,17 @@
 
 /* Responsive styles */
 @media (max-width: 768px) {
-  .experience-title {
-    font-size: 2.5rem;
+  .experience-section {
+    padding: 4rem 1rem;
   }
 
-  .resume-embed {
-    width: 100%;
-    height: 60vh;
+  .resume-container {
+    max-width: 100%;
+    padding: 1.25rem 0.75rem;
+  }
+
+  .experience-title {
+    font-size: 2.5rem;
   }
 
   .certifications-section {
@@ -179,11 +207,6 @@
 @media (max-width: 480px) {
   .experience-title {
     font-size: 2rem;
-  }
-
-  .resume-embed {
-    width: 100%;
-    height: 50vh;
   }
 
   .certifications-section h3 {

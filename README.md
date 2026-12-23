@@ -21,7 +21,7 @@ Welcome to my personal portfolio website! This project showcases my skills, proj
 
 ## 🎯 Live Demo
 
-You can check out the live version of the website [here](sebastianlandry.ca)
+You can check out the live version of the website [here](https://sebastianlandry.ca)
 
 ## 📂 Project Structure
 

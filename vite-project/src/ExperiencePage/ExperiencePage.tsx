@@ -1,29 +1,20 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Header from "../components/Header";
 import { VITE_BASE_URL } from "../App";
 
 import "./ExperiencePage.css";
 
 const ExperiencePage: React.FC = () => {
-  const [isSmallScreen, setIsSmallScreen] = useState(false); // State to track screen size
+  const resumePdf = VITE_BASE_URL + "Sebastian_Landry_Resume.pdf";
+
+  // Picture of the PDF above, so the resume shows on every device. When the PDF
+  // changes, remake it from the vite-project folder with:
+  // pdftoppm -png -r 200 -singlefile public/Sebastian_Landry_Resume.pdf public/pictures/Sebastian_Landry_Resume
+  const resumeImage = VITE_BASE_URL + "pictures/Sebastian_Landry_Resume.png";
 
   useEffect(() => {
     window.scrollTo(0, 0); // Scroll to the top of the page
-
-    // Detect screen size
-    const handleResize = () => {
-      setIsSmallScreen(window.innerWidth <= 768); // Set true for screens ≤768px
-    };
-
-    handleResize(); // Check on initial load
-    window.addEventListener("resize", handleResize); // Listen for window resizing
-
-    return () => window.removeEventListener("resize", handleResize); // Cleanup listener
   }, []);
-
-  const openResumeInNewTab = () => {
-    window.open(VITE_BASE_URL + "Sebastian_Landry_Resume.pdf", "_blank");
-  };
 
   return (
     <>
@@ -31,30 +22,36 @@ const ExperiencePage: React.FC = () => {
       <section className="experience-section">
         <h2 className="experience-title">My Experience</h2>
 
-        {/* Current Resume PDF */}
+        {/* Current resume */}
         <div className="resume-container">
-          <h3>My Styled Resume</h3>
-          {!isSmallScreen ? (
-            // Show embedded PDF for larger screens
-            <div className="resume-embed-wrapper">
-              <embed
-                src={VITE_BASE_URL + "Sebastian_Landry_Resume.pdf"}
-                type="application/pdf"
-                className="resume-embed"
-              />
-            </div>
-          ) : (
-            // Show button for smaller screens
-            <div className="resume-button-wrapper">
-              <p className="resume-prompt">
-                The screen is too small to display the resume inline. Please
-                click the button below to view it in a new tab.
-              </p>
-              <button className="resume-button" onClick={openResumeInNewTab}>
-                View Resume in New Tab
-              </button>
-            </div>
-          )}
+          <h3>My Resume</h3>
+          <div className="resume-actions">
+            <a
+              className="resume-action"
+              href={resumePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open PDF
+            </a>
+            <a className="resume-action" href={resumePdf} download>
+              Download
+            </a>
+          </div>
+          <a
+            className="resume-page-link"
+            href={resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              className="resume-page"
+              src={resumeImage}
+              width={1700}
+              height={2200}
+              alt="Sebastian Landry's one-page resume. Select to open the PDF version."
+            />
+          </a>
         </div>
 
         {/* Masters application CV (4 pages) */}
