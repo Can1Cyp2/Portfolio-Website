@@ -1,8 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <meta http-equiv="refresh" content="0; url=/Portfolio-Website/" />
+    <meta charset="UTF-8" />
+    <title>Sebastian Landry - Portfolio</title>
+    <!-- GitHub Pages serves this file for links like /experience.
+         Remember the address, then let the app open it (see index.html). -->
+    <script>
+      sessionStorage.setItem(
+        "redirectPath",
+        location.pathname + location.search + location.hash
+      );
+      location.replace("/Portfolio-Website/");
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=/Portfolio-Website/" />
+    </noscript>
   </head>
-  <body>
-  </body>
+  <body></body>
 </html>

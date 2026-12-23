@@ -29,36 +29,19 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="/path/to/Modal.css" />
-    <script type="module" crossorigin src="/Portfolio-Website/assets/index-Df2pW8LJ.js"></script>
-    <link rel="stylesheet" crossorigin href="/Portfolio-Website/assets/index-B-lLAIbb.css">
+    <!-- Restore the page a visitor asked for after 404.html sent them here -->
+    <script>
+      (function () {
+        var path = sessionStorage.getItem("redirectPath");
+        sessionStorage.removeItem("redirectPath");
+        if (path) history.replaceState(null, "", path);
+      })();
+    </script>
+    <script type="module" crossorigin src="/Portfolio-Website/assets/index-DM6r5WPz.js"></script>
+    <link rel="stylesheet" crossorigin href="/Portfolio-Website/assets/index-GLE4iV2P.css">
   </head>
   <body>
     <div id="root"></div>
     <div id="modal"></div>
-
-    <!-- Intersection Observer Script -->
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const modals = document.querySelectorAll(".modal");
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("in-view");
-              }
-            });
-          },
-          {
-            threshold: 0.2, // Triggers when 20% of the modal is in view
-          }
-        );
-
-        modals.forEach((modal) => {
-          observer.observe(modal);
-        });
-      });
-    </script>
   </body>
 </html>
